@@ -140,7 +140,7 @@ class WebSocketClient:
             try:
                 async with websockets.connect(
                     WS_PRICES_URL,
-                    extra_headers={"Authorization": self._access_token},
+                    additional_headers={"Authorization": self._access_token},
                     ping_interval=30,
                     ping_timeout=10,
                 ) as ws:
@@ -175,7 +175,7 @@ class WebSocketClient:
             try:
                 async with websockets.connect(
                     WS_ORDERS_URL,
-                    extra_headers={"Authorization": self._access_token},
+                    additional_headers={"Authorization": self._access_token},
                     ping_interval=30,
                     ping_timeout=10,
                 ) as ws:
