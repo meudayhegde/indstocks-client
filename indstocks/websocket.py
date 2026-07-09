@@ -10,7 +10,7 @@ import logging
 from typing import Optional, Callable, Awaitable, List
 
 import websockets
-from websockets.client import WebSocketClientProtocol
+from websockets import ClientConnection
 
 logger = logging.getLogger(__name__)
 
@@ -53,8 +53,8 @@ class WebSocketClient:
 
     def __init__(self, access_token: str):
         self._access_token = access_token
-        self._price_ws: Optional[WebSocketClientProtocol] = None
-        self._order_ws: Optional[WebSocketClientProtocol] = None
+        self._price_ws: Optional[ClientConnection] = None
+        self._order_ws: Optional[ClientConnection] = None
         self._price_callbacks: List[PriceCallback] = []
         self._order_callbacks: List[OrderCallback] = []
         self._running = False
